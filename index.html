@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="km" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រព័ន្ធគ្រប់គ្រងលុយ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAsbyUlRpdTERdjni9INfXmP-xXVjYDsfU",
+    authDomain: "myweb56-7c1a0.firebaseapp.com",
+    projectId: "myweb56-7c1a0",
+    storageBucket: "myweb56-7c1a0.firebasestorage.app",
+    messagingSenderId: "376349373071",
+    appId: "1:376349373071:web:d12bd8c0fb5a78b51e76fa",
+    measurementId: "G-W39D4G0JPX"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-bg': '#1a1a2e',
+                        'secondary-bg': '#16213e',
+                        'accent-blue': '#0f3460',
+                        'text-light': '#e94560',
+                        'text-white': '#f5f5f5',
+                        'green-400': '#4ade80',
+                        'red-400': '#f87171'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'battambang': ['Battambang', 'sans-serif']
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Battambang', sans-serif;
+        }
+
+        .dark-gradient-bg {
+            background-color: #16213e;
+            background-image: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+        }
+
+        .card {
+            background-color: #1a1a2e;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        .custom-select {
+            background-color: #2c3a5e;
+            color: #f5f5f5;
+            border: 1px solid #3c4b6e;
+            padding: 0.75rem;
+            border-radius: 8px;
+            width: 100%;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        .custom-select:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #e94560;
+            color: white;
+            box-shadow: 0 4px 6px rgba(233, 69, 96, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(233, 69, 96, 0.5);
+        }
+
+        .btn-secondary {
+            background-color: #0f3460;
+            color: #e94560;
+            border: 1px solid #0f3460;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            background-color: #16213e;
+        }
+
+        .btn-edit {
+            background-color: #0f3460;
+            color: #4ade80;
+        }
+        
+        .btn-edit:hover {
+            filter: brightness(1.2);
+        }
+
+        .btn-delete {
+            background-color: #e94560;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            filter: brightness(1.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        th {
+            background-color: #2c3a5e;
+            color: #f5f5f5;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            cursor: pointer;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th:first-child {
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+        }
+
+        th:last-child {
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        tr {
+            background-color: #16213e;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        tr:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        td {
+            padding: 1rem;
+            color: #f5f5f5;
+            border-top: 1px solid #2c3a5e;
+            border-bottom: 1px solid #2c3a5e;
+        }
+
+        td:first-child {
+            border-left: 1px solid #2c3a5e;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+        }
+
+        td:last-child {
+            border-right: 1px solid #2c3a5e;
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        .table-container {
+            max-height: 500px;
+            overflow-y: auto;
+            border-radius: 8px;
+        }
+
+        /* Scrollbar styles */
+        .table-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #2c3a5e;
+            border-radius: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: #e94560;
+            border-radius: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #d83d5a;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                order: 2;
+            }
+            .sidebar {
+                order: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="dark-gradient-bg text-text-white min-h-screen p-4 sm:p-8 md:p-12 font-inter">
+    <div class="max-w-7xl mx-auto space-y-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl sm:text-5xl font-bold text-text-light drop-shadow-lg font-battambang">
+                ប្រព័ន្ធគ្រប់គ្រងលុយ
+            </h1>
+            <p class="text-lg mt-2 text-text-white font-battambang">
+                តាមដានហិរញ្ញវត្ថុប្រចាំថ្ងៃរបស់អ្នក
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Sidebar Section (Left) -->
+            <div class="sidebar lg:col-span-1 space-y-6">
+                <!-- Summary Section -->
+                <div class="card p-6 space-y-4">
+                    <h3 class="text-2xl font-bold text-text-light font-battambang">របាយការណ៍សង្ខេប</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-secondary-bg p-4 text-center rounded-lg">
+                            <h4 class="text-md font-bold text-text-light font-battambang">ប្រាក់បញ្ញើសរុប</h4>
+                            <p id="total-deposits" class="text-xl font-bold mt-1 text-green-400">$0.00</p>
+                        </div>
+                        <div class="bg-secondary-bg p-4 text-center rounded-lg">
+                            <h4 class="text-md font-bold text-text-light font-battambang">ការដកប្រាក់សរុប</h4>
+                            <p id="total-withdrawals" class="text-xl font-bold mt-1 text-red-400">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="bg-secondary-bg p-4 text-center rounded-lg">
+                        <h4 class="text-md font-bold text-text-light font-battambang">សមតុល្យសរុប</h4>
+                        <p id="total-balance" class="text-xl font-bold mt-1 text-white">$0.00</p>
+                    </div>
+                </div>
+
+                <!-- Daily Interest Panel (NEW) -->
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-text-light font-battambang">ចំណេញប្រចាំថ្ងៃ 5%</h3>
+                    <p class="mb-3 text-sm">ប្រើប្រាស់ 5% ជា daily interest — ធ្វើ compound រៀងរាល់ថ្ងៃ។</p>
+                    <div id="userBalancesList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                    <div class="flex justify-end mt-4">
+                        <button id="applyInterestNow" class="btn btn-primary font-battambang">Apply Interest Now</button>
+                    </div>
+                    <p id="lastInterestInfo" class="mt-3 text-xs text-text-white"></p>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-text-light font-battambang">ក្រាហ្វិកចំណូល-ចំណាយ</h3>
+                    <div class="w-full">
+                        <canvas id="balanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Section (Right) -->
+            <div class="main-content lg:col-span-2 space-y-6">
+                <!-- Input Form Section -->
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-text-light font-battambang">បញ្ចូលកំណត់ត្រាថ្មី</h3>
+                    <form id="recordForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="username" class="block mb-2 text-text-white font-battambang">ឈ្មោះអ្នកប្រើប្រាស់</label>
+                                <input type="text" id="username" placeholder="ឈ្មោះ" required>
+                            </div>
+                            <div>
+                                <label for="deposit" class="block mb-2 text-text-white font-battambang">ប្រាក់បញ្ញើ ($)</label>
+                                <input type="number" id="deposit" placeholder="0" min="0" value="0">
+                            </div>
+                            <div>
+                                <label for="withdraw" class="block mb-2 text-text-white font-battambang">ប្រាក់ដក ($)</label>
+                                <input type="number" id="withdraw" placeholder="0" min="0" value="0">
+                            </div>
+                            <div>
+                                <label for="date" class="block mb-2 text-text-white font-battambang">កាលបរិច្ឆេទ</label>
+                                <input type="date" id="date" required>
+                            </div>
+                        </div>
+                        <input type="hidden" id="recordId">
+                        <div class="flex justify-end pt-4">
+                            <button type="submit" id="addUpdateBtn" class="btn btn-primary font-battambang">
+                                បន្ថែមកំណត់ត្រា
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Filters and Actions Section -->
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-text-light font-battambang">តម្រង និងសកម្មភាព</h3>
+                    <div class="flex flex-col md:flex-row gap-4 mb-4">
+                        <div class="w-full md:w-1/3">
+                            <label for="search-input" class="block mb-2 text-text-white font-battambang">តម្រងតាមឈ្មោះ</label>
+                            <input type="text" id="search-input" placeholder="ឈ្មោះអ្នកប្រើប្រាស់">
+                        </div>
+                        <div class="w-full md:w-1/3">
+                            <label for="filter-start-date" class="block mb-2 text-text-white font-battambang">កាលបរិច្ឆេទចាប់ផ្តើម</label>
+                            <input type="date" id="filter-start-date">
+                        </div>
+                        <div class="w-full md:w-1/3">
+                            <label for="filter-end-date" class="block mb-2 text-text-white font-battambang">កាលបរិច្ឆេទបញ្ចប់</label>
+                            <input type="date" id="filter-end-date">
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row justify-between gap-4">
+                        <div class="flex gap-4 flex-col sm:flex-row w-full sm:w-auto">
+                            <button id="export-csv" class="btn btn-secondary w-full sm:w-auto font-battambang">នាំចេញទៅ CSV</button>
+                            <button id="export-pdf" class="btn btn-secondary w-full sm:w-auto font-battambang">នាំចេញទៅ PDF</button>
+                            <label for="import-csv-file" class="btn btn-secondary w-full sm:w-auto cursor-pointer text-center font-battambang">
+                                នាំចូលពី CSV
+                            </label>
+                            <input type="file" id="import-csv-file" accept=".csv" class="hidden">
+                        </div>
+                        <div class="flex justify-end w-full sm:w-auto">
+                            <button id="clear-filters" class="btn btn-secondary w-full sm:w-auto font-battambang">សម្អាតតម្រង</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table Section -->
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-text-light font-battambang">តារាងកំណត់ត្រា</h3>
+                    <div class="table-container shadow-inner">
+                        <table class="w-full">
+                            <thead>
+                                <tr>
+                                    <th data-sort-by="username" class="font-battambang">ឈ្មោះអ្នកប្រើប្រាស់</th>
+                                    <th data-sort-by="deposit" class="font-battambang">ប្រាក់បញ្ញើ</th>
+                                    <th data-sort-by="withdraw" class="font-battambang">ប្រាក់ដក</th>
+                                    <th data-sort-by="balance" class="font-battambang">សមតុល្យ</th>
+                                    <th data-sort-by="date" class="font-battambang">កាលបរិច្ឆេទ</th>
+                                    <th class="font-battambang">សកម្មភាព</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordsTableBody">
+                                <!-- Data will be dynamically inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="pagination" class="flex justify-between items-center mt-4">
+                        <button id="prev-page-btn" class="btn btn-secondary px-4 font-battambang" disabled>មុន</button>
+                        <span id="page-info" class="text-sm">ទំព័រ 1 នៃ 1</span>
+                        <button id="next-page-btn" class="btn btn-secondary px-4 font-battambang" disabled>បន្ទាប់</button>
+                    </div>
+                    <div id="noRecordsMessage" class="text-center text-text-light mt-4 hidden font-battambang">
+                        មិនទាន់មានកំណត់ត្រាទេ។
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const recordForm = document.getElementById('recordForm');
+            const recordsTableBody = document.getElementById('recordsTableBody');
+            const totalDepositsEl = document.getElementById('total-deposits');
+            const totalWithdrawalsEl = document.getElementById('total-withdrawals');
+            const totalBalanceEl = document.getElementById('total-balance');
+            const paginationEl = document.getElementById('pagination');
+            const prevPageBtn = document.getElementById('prev-page-btn');
+            const nextPageBtn = document.getElementById('next-page-btn');
+            const pageInfoEl = document.getElementById('page-info');
+            const noRecordsMessageEl = document.getElementById('noRecordsMessage');
+            const addUpdateBtn = document.getElementById('addUpdateBtn');
+
+            const searchInputEl = document.getElementById('search-input');
+            const filterStartDateEl = document.getElementById('filter-start-date');
+            const filterEndDateEl = document.getElementById('filter-end-date');
+            const exportCsvBtn = document.getElementById('export-csv');
+            const exportPdfBtn = document.getElementById('export-pdf');
+            const importCsvInput = document.getElementById('import-csv-file');
+            const clearFiltersBtn = document.getElementById('clear-filters');
+
+            const userBalancesList = document.getElementById('userBalancesList');
+            const applyInterestNowBtn = document.getElementById('applyInterestNow');
+            const lastInterestInfo = document.getElementById('lastInterestInfo');
+
+            const RECORDS_PER_PAGE = 10;
+            const DAILY_RATE = 0.05; // 5%
+            let records = [];
+            let currentPage = 1;
+            let currentSortColumn = 'date';
+            let currentSortDirection = 'asc';
+            let balanceChart = null;
+
+            // Helper function to format currency
+            const formatCurrency = (amount) => {
+                return new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD'
+                }).format(amount);
+            };
+
+            // Load records from localStorage
+            const loadRecords = () => {
+                const storedRecords = localStorage.getItem('moneyRecords');
+                records = storedRecords ? JSON.parse(storedRecords) : [];
+                // normalize date -> Date objects
+                records.forEach(record => {
+                    record.date = new Date(record.date);
+                });
+            };
+
+            // Save records to localStorage
+            const saveRecords = () => {
+                localStorage.setItem('moneyRecords', JSON.stringify(records));
+            };
+
+            // --- Interest logic ---
+            const getMidnightOf = (date) => {
+                const d = new Date(date);
+                d.setHours(0,0,0,0);
+                return d;
+            };
+
+            const isoDateStr = (date) => {
+                const d = new Date(date);
+                // use yyyy-mm-dd for display/backwards-compat
+                return d.toISOString().slice(0,10);
+            };
+
+            const getLastInterestDate = () => {
+                const v = localStorage.getItem('lastInterestDate');
+                return v ? new Date(v) : null;
+            };
+
+            const setLastInterestDate = (date) => {
+                localStorage.setItem('lastInterestDate', new Date(date).toISOString());
+            };
+
+            // aggregate balances per username as of "upToDate" (inclusive)
+            const balancesByUserUpTo = (upToDate) => {
+                const map = {};
+                records.forEach(r => {
+                    const recDate = new Date(r.date);
+                    if (recDate <= upToDate) {
+                        const name = r.username;
+                        if (!map[name]) map[name] = 0;
+                        map[name] += (r.deposit || 0) - (r.withdraw || 0);
+                    }
+                });
+                return map;
+            };
+
+            // apply interest day-by-day for correct compounding
+            const applyInterestForDays = (days, startingFromDate) => {
+                // startingFromDate = Date object representing lastInterestDate midnight
+                // We'll apply interest for each next day: day 1 = startingFromDate + 1 day, ... up to days
+                if (days <= 0) return;
+                let nextDay = new Date(startingFromDate);
+                for (let i = 0; i < days; i++) {
+                    nextDay.setDate(nextDay.getDate() + 1); // the date interest should be applied (midnight -> new day)
+                    const upTo = getMidnightOf(nextDay); // include records <= this date
+                    // compute balances as of start of this day (i.e., up to previous midnight)
+                    const balanceSnapshot = balancesByUserUpTo(new Date(upTo.getTime() - 1)); // just before this midnight
+                    // for each user create interest record based on that snapshot
+                    Object.keys(balanceSnapshot).forEach((username, idx) => {
+                        const bal = balanceSnapshot[username];
+                        if (bal > 0.000001) { // only if positive balance
+                            const interestAmount = +(bal * DAILY_RATE).toFixed(2); // round to 2 decimals
+                            if (interestAmount > 0) {
+                                const rec = {
+                                    id: (Date.now().toString() + Math.random().toString(36).slice(2,8)),
+                                    username,
+                                    deposit: interestAmount,
+                                    withdraw: 0,
+                                    balance: interestAmount, // self-contained; table computes sums separately
+                                    date: new Date(upTo) // interest recorded at this day's midnight
+                                };
+                                records.push(rec);
+                            }
+                        }
+                    });
+                    // save after each day to preserve progress in case of interruption
+                    saveRecords();
+                    setLastInterestDate(getMidnightOf(nextDay));
+                }
+            };
+
+            // apply any pending interest from lastInterestDate up to yesterday (or today if midnight passed)
+            const applyPendingInterest = () => {
+                const now = new Date();
+                const todayMidnight = getMidnightOf(now);
+                let lastApplied = getLastInterestDate();
+                if (!lastApplied) {
+                    // If never applied before, set lastApplied to yesterday's midnight so we start applying from today?
+                    // To avoid applying interest to historical data unexpectedly, we'll set lastApplied = getMidnightOf(new Date()) 
+                    // but one day before so first run applies interest for today based on existing balances up to yesterday.
+                    // If you prefer to start from the earliest record date, can change here.
+                    lastApplied = new Date(todayMidnight);
+                    lastApplied.setDate(lastApplied.getDate() - 1);
+                    setLastInterestDate(lastApplied);
+                }
+
+                // compute how many full days (midnights) have passed since lastApplied
+                const msDiff = todayMidnight.getTime() - getMidnightOf(lastApplied).getTime();
+                const daysPassed = Math.floor(msDiff / (24 * 60 * 60 * 1000));
+                if (daysPassed > 0) {
+                    // apply day-by-day to compound properly
+                    applyInterestForDays(daysPassed, getMidnightOf(lastApplied));
+                }
+                // update UI info
+                const last = getLastInterestDate();
+                lastInterestInfo.textContent = last ? `ចុងក្រោយបាននុតយកចំណេញ: ${isoDateStr(last)}` : 'មិនទាន់បានគណនា​ចំណេញទេ';
+                renderUserBalances(); // update panel
+            };
+
+            // render per-username balances in the interest panel
+            const renderUserBalances = () => {
+                // compute current balances (all records)
+                const map = {};
+                records.forEach(r => {
+                    const name = r.username;
+                    if (!map[name]) map[name] = 0;
+                    map[name] += (r.deposit || 0) - (r.withdraw || 0);
+                });
+                userBalancesList.innerHTML = '';
+                const names = Object.keys(map).sort();
+                if (names.length === 0) {
+                    userBalancesList.innerHTML = '<div class="text-sm text-text-white">មិនទាន់មានអ្នកប្រើប្រាស់ទេ</div>';
+                    return;
+                }
+                names.forEach(name => {
+                    const div = document.createElement('div');
+                    div.className = 'flex justify-between items-center bg-secondary-bg p-2 rounded';
+                    div.innerHTML = `<div class="text-sm font-battambang">${name}</div><div class="text-sm font-bold">${formatCurrency(map[name])}</div>`;
+                    userBalancesList.appendChild(div);
+                });
+            };
+
+            applyInterestNowBtn.addEventListener('click', () => {
+                // force apply interest for any missed days up to today
+                applyPendingInterest();
+                // if lastInterestDate is today already, we may want to apply today's interest immediately (for testing) —
+                // but normally interest should apply at midnight. For manual apply, do one more day:
+                const lastApplied = getLastInterestDate() || getMidnightOf(new Date());
+                const todayMidnight = getMidnightOf(new Date());
+                if (getMidnightOf(lastApplied).getTime() >= todayMidnight.getTime()) {
+                    // already applied up to today, but user forced — apply one extra day (simulate next midnight)
+                    applyInterestForDays(1, getMidnightOf(lastApplied));
+                }
+                updateSummaryAndCharts();
+                applyFiltersAndRender();
+                renderUserBalances();
+            });
+
+            // periodically check every minute if midnight has passed while page is open
+            setInterval(() => {
+                const lastApplied = getLastInterestDate();
+                const todayMidnight = getMidnightOf(new Date());
+                if (!lastApplied) {
+                    applyPendingInterest();
+                    return;
+                }
+                if (getMidnightOf(lastApplied).getTime() < todayMidnight.getTime()) {
+                    applyPendingInterest();
+                    updateSummaryAndCharts();
+                    applyFiltersAndRender();
+                }
+            }, 60 * 1000); // every minute
+
+            // Update summary and charts
+            const updateSummaryAndCharts = () => {
+                const totalDeposits = records.reduce((sum, record) => sum + (record.deposit || 0), 0);
+                const totalWithdrawals = records.reduce((sum, record) => sum + (record.withdraw || 0), 0);
+                const totalBalance = totalDeposits - totalWithdrawals;
+
+                totalDepositsEl.textContent = formatCurrency(totalDeposits);
+                totalWithdrawalsEl.textContent = formatCurrency(totalWithdrawals);
+                totalBalanceEl.textContent = formatCurrency(totalBalance);
+
+                renderChart();
+                renderUserBalances();
+            };
+
+            // Render the chart
+            const renderChart = () => {
+                const ctx = document.getElementById('balanceChart').getContext('2d');
+                const sortedRecords = [...records].sort((a, b) => new Date(a.date) - new Date(b.date));
+                const dates = sortedRecords.map(record => new Date(record.date).toLocaleDateString());
+                const deposits = sortedRecords.map(record => record.deposit || 0);
+                const withdrawals = sortedRecords.map(record => record.withdraw || 0);
+
+                if (balanceChart) {
+                    balanceChart.destroy();
+                }
+
+                balanceChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: dates,
+                        datasets: [{
+                            label: 'ប្រាក់បញ្ញើ',
+                            data: deposits,
+                            borderColor: '#4ade80',
+                            backgroundColor: 'rgba(74, 222, 128, 0.2)',
+                            fill: true,
+                            tension: 0.4
+                        }, {
+                            label: 'ប្រាក់ដក',
+                            data: withdrawals,
+                            borderColor: '#f87171',
+                            backgroundColor: 'rgba(248, 113, 113, 0.2)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: 'white',
+                                    callback: function(value) {
+                                        return '$' + value;
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: 'white'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: 'white',
+                                    font: {
+                                        family: 'Battambang'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            };
+
+            // Render table with pagination
+            const renderTable = (data) => {
+                recordsTableBody.innerHTML = '';
+                if (data.length === 0) {
+                    noRecordsMessageEl.classList.remove('hidden');
+                    return;
+                }
+                noRecordsMessageEl.classList.add('hidden');
+
+                const startIndex = (currentPage - 1) * RECORDS_PER_PAGE;
+                const endIndex = startIndex + RECORDS_PER_PAGE;
+                const paginatedData = data.slice(startIndex, endIndex);
+
+                paginatedData.forEach(record => {
+                    const row = document.createElement('tr');
+                    const balanceColor = record.balance >= 0 ? 'text-green-400' : 'text-red-400';
+                    row.innerHTML = `
+                        <td>${record.username}</td>
+                        <td class="text-green-400 font-bold">${formatCurrency(record.deposit)}</td>
+                        <td class="text-red-400 font-bold">${formatCurrency(record.withdraw)}</td>
+                        <td class="${balanceColor} font-bold">${formatCurrency((record.deposit || 0) - (record.withdraw || 0))}</td>
+                        <td>${new Date(record.date).toLocaleDateString('km-KH', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        })}</td>
+                        <td class="flex flex-col sm:flex-row gap-2">
+                            <button class="btn btn-edit text-sm sm:text-base px-2 py-1 font-battambang" data-id="${record.id}">កែប្រែ</button>
+                            <button class="btn btn-delete text-sm sm:text-base px-2 py-1 font-battambang" data-id="${record.id}">លុប</button>
+                        </td>
+                    `;
+                    recordsTableBody.appendChild(row);
+                });
+
+                updatePagination(data.length);
+            };
+
+            const updatePagination = (totalRecords) => {
+                const totalPages = Math.ceil(totalRecords / RECORDS_PER_PAGE) || 1;
+                pageInfoEl.textContent = `ទំព័រ ${currentPage} នៃ ${totalPages}`;
+                prevPageBtn.disabled = currentPage === 1;
+                nextPageBtn.disabled = currentPage === totalPages || totalPages === 0;
+            };
+
+            prevPageBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    applyFiltersAndRender();
+                }
+            });
+
+            nextPageBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(applyFilters().length / RECORDS_PER_PAGE);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    applyFiltersAndRender();
+                }
+            });
+
+            // Form submission logic
+            recordForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('recordId').value;
+                const username = document.getElementById('username').value;
+                const deposit = parseFloat(document.getElementById('deposit').value) || 0;
+                const withdraw = parseFloat(document.getElementById('withdraw').value) || 0;
+                const dateVal = document.getElementById('date').value;
+                const date = dateVal ? new Date(dateVal) : new Date();
+
+                if (!username || (!deposit && !withdraw)) {
+                     // Instead of alert, provide a visual message
+                     // For now, let's just log it to avoid modal popups
+                    console.log('សូមបំពេញឈ្មោះ និងប្រាក់បញ្ញើ ឬប្រាក់ដក។');
+                    return;
+                }
+
+                if (id) {
+                    // Update existing record
+                    const index = records.findIndex(rec => rec.id === id);
+                    if (index !== -1) {
+                        records[index] = {
+                            id,
+                            username,
+                            deposit,
+                            withdraw,
+                            balance: deposit - withdraw,
+                            date
+                        };
+                    }
+                    addUpdateBtn.textContent = 'បន្ថែមកំណត់ត្រា';
+                    document.getElementById('recordId').value = '';
+                } else {
+                    // Add new record
+                    const newRecord = {
+                        id: Date.now().toString(),
+                        username,
+                        deposit,
+                        withdraw,
+                        balance: deposit - withdraw,
+                        date
+                    };
+                    records.push(newRecord);
+                }
+
+                saveRecords();
+                resetForm();
+                applyFiltersAndRender();
+                updateSummaryAndCharts();
+            });
+
+            // Reset form
+            const resetForm = () => {
+                document.getElementById('recordForm').reset();
+                document.getElementById('date').valueAsDate = new Date();
+                document.getElementById('deposit').value = 0;
+                document.getElementById('withdraw').value = 0;
+                addUpdateBtn.textContent = 'បន្ថែមកំណត់ត្រា';
+                document.getElementById('recordId').value = '';
+            };
+
+            // Event delegation for table buttons
+            recordsTableBody.addEventListener('click', (e) => {
+                const id = e.target.dataset.id;
+                if (e.target.classList.contains('btn-edit')) {
+                    const record = records.find(rec => rec.id === id);
+                    if (record) {
+                        document.getElementById('username').value = record.username;
+                        document.getElementById('deposit').value = record.deposit;
+                        document.getElementById('withdraw').value = record.withdraw;
+                        // set date input value properly (YYYY-MM-DD)
+                        const d = new Date(record.date);
+                        document.getElementById('date').value = d.toISOString().slice(0,10);
+                        document.getElementById('recordId').value = record.id;
+                        addUpdateBtn.textContent = 'ធ្វើបច្ចុប្បន្នភាពកំណត់ត្រា';
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                } else if (e.target.classList.contains('btn-delete')) {
+                    const index = records.findIndex(rec => rec.id === id);
+                    if (index !== -1) {
+                        records.splice(index, 1);
+                        saveRecords();
+                        applyFiltersAndRender();
+                        updateSummaryAndCharts();
+                    }
+                }
+            });
+
+            // Sorting functionality
+            document.querySelectorAll('th[data-sort-by]').forEach(header => {
+                header.addEventListener('click', () => {
+                    const column = header.dataset.sortBy;
+                    if (currentSortColumn === column) {
+                        currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        currentSortColumn = column;
+                        currentSortDirection = 'asc';
+                    }
+                    applyFiltersAndRender();
+                });
+            });
+
+            const applySorting = (data) => {
+                return data.sort((a, b) => {
+                    let aVal = a[currentSortColumn];
+                    let bVal = b[currentSortColumn];
+
+                    if (currentSortColumn === 'date') {
+                        aVal = new Date(aVal);
+                        bVal = new Date(bVal);
+                    }
+
+                    if (aVal < bVal) return currentSortDirection === 'asc' ? -1 : 1;
+                    if (aVal > bVal) return currentSortDirection === 'asc' ? 1 : -1;
+                    return 0;
+                });
+            };
+
+            // Filtering logic
+            const applyFilters = () => {
+                const usernameFilter = searchInputEl.value.toLowerCase();
+                const startDateFilter = filterStartDateEl.value ? new Date(filterStartDateEl.value) : null;
+                const endDateFilter = filterEndDateEl.value ? new Date(filterEndDateEl.value) : null;
+
+                let filteredRecords = records.filter(record => {
+                    const matchesUsername = record.username.toLowerCase().includes(usernameFilter);
+                    const recordDate = new Date(record.date);
+                    const matchesDateRange = (!startDateFilter || recordDate >= startDateFilter) &&
+                        (!endDateFilter || recordDate <= endDateFilter);
+                    return matchesUsername && matchesDateRange;
+                });
+
+                return applySorting(filteredRecords);
+            };
+
+            const applyFiltersAndRender = () => {
+                currentPage = 1; // Reset to first page on filter change
+                const filteredData = applyFilters();
+                renderTable(filteredData);
+            };
+
+            searchInputEl.addEventListener('input', applyFiltersAndRender);
+            filterStartDateEl.addEventListener('change', applyFiltersAndRender);
+            filterEndDateEl.addEventListener('change', applyFiltersAndRender);
+
+            clearFiltersBtn.addEventListener('click', () => {
+                searchInputEl.value = '';
+                filterStartDateEl.value = '';
+                filterEndDateEl.value = '';
+                applyFiltersAndRender();
+            });
+
+            // Export to CSV
+            exportCsvBtn.addEventListener('click', () => {
+                const filteredData = applyFilters();
+                const headers = ['ឈ្មោះអ្នកប្រើប្រាស់', 'ប្រាក់បញ្ញើ', 'ប្រាក់ដក', 'សមតុល្យ', 'កាលបរិច្ឆេទ'];
+                const csvRows = [headers.join(',')];
+                for (const record of filteredData) {
+                    const values = [
+                        `"${record.username}"`,
+                        record.deposit,
+                        record.withdraw,
+                        (record.deposit || 0) - (record.withdraw || 0),
+                        record.date.toISOString()
+                    ];
+                    csvRows.push(values.join(','));
+                }
+                const csvString = csvRows.join('\n');
+                const blob = new Blob([csvString], {
+                    type: 'text/csv;charset=utf-8;'
+                });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'money_records.csv';
+                link.click();
+            });
+
+            // Export to PDF (simplified)
+            exportPdfBtn.addEventListener('click', () => {
+                const filteredData = applyFilters();
+                const content = `
+                    <html>
+                        <head>
+                            <title>កំណត់ត្រាហិរញ្ញវត្ថុ</title>
+                            <style>
+                                body { font-family: 'Battambang', sans-serif; font-size: 10px; }
+                                table { width: 100%; border-collapse: collapse; }
+                                th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+                                h1 { text-align: center; }
+                            </style>
+                        </head>
+                        <body>
+                            <h1>កំណត់ត្រាហិរញ្ញវត្ថុ</h1>
+                            <p>ប្រាក់បញ្ញើសរុប: ${totalDepositsEl.textContent}</p>
+                            <p>ការដកប្រាក់សរុប: ${totalWithdrawalsEl.textContent}</p>
+                            <p>សមតុល្យសរុប: ${totalBalanceEl.textContent}</p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ឈ្មោះអ្នកប្រើប្រាស់</th>
+                                        <th>ប្រាក់បញ្ញើ</th>
+                                        <th>ប្រាក់ដក</th>
+                                        <th>សមតុល្យ</th>
+                                        <th>កាលបរិច្ឆេទ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${filteredData.map(record => `
+                                        <tr>
+                                            <td>${record.username}</td>
+                                            <td>$${(record.deposit||0).toFixed(2)}</td>
+                                            <td>$${(record.withdraw||0).toFixed(2)}</td>
+                                            <td>$${(((record.deposit||0)-(record.withdraw||0))).toFixed(2)}</td>
+                                            <td>${new Date(record.date).toLocaleDateString()}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </body>
+                    </html>
+                `;
+
+                const win = window.open('', '_blank');
+                win.document.open();
+                win.document.write(content);
+                win.document.close();
+                win.print();
+            });
+
+            // Import from CSV
+            importCsvInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const content = event.target.result;
+                    const lines = content.split('\n').map(line => line.trim()).filter(line => line);
+                    const newRecords = [];
+
+                    for (let i = 1; i < lines.length; i++) {
+                        const cols = lines[i].split(',').map(s => s.replace(/"/g, ''));
+                        // try to be resilient: find date column if present
+                        const username = cols[0] || `user${i}`;
+                        const deposit = parseFloat(cols[1]) || 0;
+                        const withdraw = parseFloat(cols[2]) || 0;
+                        const date = cols[4] ? new Date(cols[4]) : new Date();
+                        const record = {
+                            id: Date.now().toString() + i, // Unique ID
+                            username,
+                            deposit,
+                            withdraw,
+                            balance: deposit - withdraw,
+                            date
+                        };
+                        newRecords.push(record);
+                    }
+                    records = [...records, ...newRecords];
+                    saveRecords();
+                    applyFiltersAndRender();
+                    updateSummaryAndCharts();
+                };
+                reader.readAsText(file);
+            });
+
+            // Initial load and render
+            loadRecords();
+            resetForm();
+            // apply pending interest first (this will also render user balances)
+            applyPendingInterest();
+            applyFiltersAndRender();
+            updateSummaryAndCharts();
+        });
+    </script>
+</body>
+
+</html>
